@@ -9,7 +9,7 @@
   },
   "homepage": "https://annlex.com/citation-check",
   "keywords": ["legal", "citations", "case law", "court opinions", "cite check", "brief"],
-  "icon": "./logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://annlex.com/citation-check",
   "supportUrl": "https://annlex.com/faq",
   "privacyPolicyUrl": "https://annlex.com/terms#privacy",
