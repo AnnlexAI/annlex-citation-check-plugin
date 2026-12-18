@@ -52,7 +52,7 @@ mistakes, so the tool has to see them.
 | `NOT_FOUND` | No case has that reporter citation in the corpus | **Not found** |
 | `MULTIPLE_CASES` | Several cases share the citation and no case name picked one | **Ambiguous** |
 | `INVALID_CITATION` | The tool couldn't read it as a citation | **Couldn't read** |
-| case name `match` / `partial` / `no_match` | Name in the brief vs. stored name | `no_match` → **Wrong case**: show both names |
+| case name `match` / `partial` / `no_match` | Name in the brief vs. stored name | `no_match` → **Name doesn't match**: show both names |
 | quote `found` | Exact words in the opinion | Quote found, and in which opinion (majority, concurrence, dissent) |
 | quote `found_with_alterations` | Matches once bracketed changes are allowed | Quote found with alterations; list each `[x]` beside the opinion's words |
 | quote `found_ignoring_quote_marks` | Matches only with inner quotation marks removed | Quote found, inner quote marks differ |
@@ -69,6 +69,11 @@ How to say the hard ones:
   exists before relying on it."
 - When a not-found citation's `reporter_court` is `consistent`, say so: the reporter does publish that
   court, so the citation looks plausible, but no case at that volume and page is in the corpus.
+- **Name doesn't match**: decide which of two things the stored name shows, and say which.
+  - **Wrong case**: the parties are different (Scott v. Harris vs. Bell Atlantic Corp. v. Twombly).
+  - **Same case, different form**: the parties are the same and only an abbreviation or style differs
+    ("Panhandle E. Corp." vs. "Panhandle Eastern Corp."). List it under Needs attention as a name
+    difference, not as a wrong case.
 - **Wrong case**: the citation exists but belongs to a different case. Name the stored case and give the link
   the tool returned, and say plainly that the link goes to that other case.
 - **Partial name match**: show both names. You may note an obvious short form ("E." for "Eastern"), but
@@ -94,13 +99,13 @@ tool returned and nothing else. Anything else goes in the optional section in st
 ```
 ## Citation check: <document title or "your document">
 
-**Summary.** <N> case citations: <n> found, <n> not found<, n ambiguous>. <n> wrong case. <n> quotations:
+**Summary.** <N> case citations: <n> found, <n> not found<, n ambiguous>. <n> wrong case<, n name differs>. <n> quotations:
 <n> found (<n> exact, <n> with alterations), <n> not found<, n couldn't check>. <n> with later history.
 <n> U.S. Code citations: <result>.
 
 ### Needs attention
 One bullet per problem, most serious first: not found, wrong case, quote not found, court doesn't fit,
-later history. Each bullet names the citation as the document wrote it and says what the tool found, in one
+name differs, later history. Each bullet names the citation as the document wrote it and says what the tool found, in one
 or two sentences.
 
 ### Every citation
