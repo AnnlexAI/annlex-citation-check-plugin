@@ -28,8 +28,8 @@ Go through the document from start to finish and make a list, in document order.
 - **Court.** If the citation's parenthetical names a court (`(9th Cir. 2020)`), leave it in the citation
   string; the tool reads it.
 - **U.S. Code.** `42 U.S.C. § 1983` is its own row. The tool checks only that the title exists.
-- **Other authority** (state statutes, regulations, rules, constitutions, secondary sources) can't be
-  checked. List them at the end of the report as not checked; don't send them.
+- **Other authority** (state statutes, regulations, rules, constitutions, secondary sources, Westlaw or
+  Lexis cites such as `2026 WL 410982`, record cites such as `JA 14`) can't be checked. List them at the end of the report as not checked; don't send them.
 - Signals and parentheticals the brief writes about a case (`see`, `(holding that …)`) are not sent.
 
 ## 3. Send everything exactly as the document writes it
@@ -52,7 +52,7 @@ mistakes, so the tool has to see them.
 | `NOT_FOUND` | No case has that reporter citation in the corpus | **Not found** |
 | `MULTIPLE_CASES` | Several cases share the citation and no case name picked one | **Ambiguous** |
 | `INVALID_CITATION` | The tool couldn't read it as a citation | **Couldn't read** |
-| case name `match` / `partial` / `no_match` | Name in the brief vs. stored name | `no_match` → **Wrong case**: show both names |
+| case name `match` / `partial` / `no_match` | Name in the brief vs. stored name | `no_match` → **Name doesn't match**: show both names |
 | quote `found` | Exact words in the opinion | Quote found, and in which opinion (majority, concurrence, dissent) |
 | quote `found_with_alterations` | Matches once bracketed changes are allowed | Quote found with alterations; list each `[x]` beside the opinion's words |
 | quote `found_ignoring_quote_marks` | Matches only with inner quotation marks removed | Quote found, inner quote marks differ |
@@ -69,8 +69,17 @@ How to say the hard ones:
   exists before relying on it."
 - When a not-found citation's `reporter_court` is `consistent`, say so: the reporter does publish that
   court, so the citation looks plausible, but no case at that volume and page is in the corpus.
+- **Name doesn't match**: decide which of two things the stored name shows, and say which.
+  - **Wrong case**: the parties are different (Scott v. Harris vs. Bell Atlantic Corp. v. Twombly).
+  - **Same case, different form**: the parties are the same and only an abbreviation or style differs
+    ("Panhandle E. Corp." vs. "Panhandle Eastern Corp."). List it under Needs attention as a name
+    difference, not as a wrong case.
 - **Wrong case**: the citation exists but belongs to a different case. Name the stored case and give the link
   the tool returned, and say plainly that the link goes to that other case.
+- **Partial name match**: show both names. You may note an obvious short form ("E." for "Eastern"), but
+  still report it as partial; don't upgrade it to a match.
+- **Pin cites** are never checked. The tool reads only the volume, reporter and first page. Never write that
+  a pin cite is confirmed or fits, even when the quote is found.
 - **Quote not found**: a single changed word or capital letter is enough. Don't guess which words differ
   unless the result shows them.
 - A quote can't be checked when the citation is not found or ambiguous. Count it under "couldn't check",
@@ -82,18 +91,21 @@ How to say the hard ones:
 
 ## 5. Write the report
 
-Use this structure every time, so reports look the same from one document to the next.
+Use this structure every time, so reports look the same from one document to the next. Keep every section,
+even when it is short, and don't replace the table with prose or a shorter table. Don't add your own
+comments on names, Bluebook form, pin cites, courts or holdings to these sections: they report what the
+tool returned and nothing else. Anything else goes in the optional section in step 6.
 
 ```
 ## Citation check: <document title or "your document">
 
-**Summary.** <N> case citations: <n> found, <n> not found<, n ambiguous>. <n> wrong case. <n> quotations:
+**Summary.** <N> case citations: <n> found, <n> not found<, n ambiguous>. <n> wrong case<, n name differs>. <n> quotations:
 <n> found (<n> exact, <n> with alterations), <n> not found<, n couldn't check>. <n> with later history.
 <n> U.S. Code citations: <result>.
 
 ### Needs attention
 One bullet per problem, most serious first: not found, wrong case, quote not found, court doesn't fit,
-later history. Each bullet names the citation as the document wrote it and says what the tool found, in one
+name differs, later history. Each bullet names the citation as the document wrote it and says what the tool found, in one
 or two sentences.
 
 ### Every citation
@@ -115,7 +127,25 @@ Rules for the links, because they are what lets a reader confirm each row:
 - For a row with no link (not found, ambiguous, couldn't read, U.S. Code), write "No link returned".
 - For a wrong-case row, the link goes to the stored case; say so in the Needs attention bullet.
 
-## 6. After the report
+## 6. Claude's reading (optional, after the report)
+
+The Annlex report never says what a case holds. Sometimes a reader also wants to know whether a case says
+what the brief claims. Add this section only when you have actually read the opinion's text in this
+conversation, through another connector (for example CourtListener) or a document the user supplied.
+Without opinion text, leave the section out, and at the end of the report offer to compare the brief's
+descriptions with the opinions if the user can connect a tool that reads them. Never describe a holding from
+memory.
+
+When you add it:
+
+- Put it after the report, under the heading `### Claude's reading (not checked by Annlex)`.
+- One bullet per point. Each one names the brief's claim, quotes the opinion's own words with the page, and
+  says where you read them.
+- Keep to what the text shows: "the brief says X; at 540 the Court wrote Y". Don't say a case is good law,
+  bad law or controlling.
+- Don't move any of these points into the Annlex sections, and don't change an Annlex result because of them.
+
+## 7. After the report
 
 Don't suggest a replacement case or the "right" citation on your own. A suggestion from memory is exactly
 the kind of unverified citation this check exists to catch. If the user asks where a quote really comes
