@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "annlex": {
+      "type": "http",
+      "url": "https://annlex.com/mcp"
+    }
+  }
+}

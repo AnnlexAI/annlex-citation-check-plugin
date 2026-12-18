@@ -1,0 +1,17 @@
+{
+  "name": "annlex",
+  "owner": {
+    "name": "ANNLEX Systems LLC",
+    "url": "https://annlex.com"
+  },
+  "metadata": {
+    "description": "Annlex plugins for checking U.S. court citations."
+  },
+  "plugins": [
+    {
+      "name": "annlex-citation-check",
+      "source": "./",
+      "description": "Cite-check a whole brief with the Annlex connector: one report, an opinion link for every case."
+    }
+  ]
+}
