@@ -48,14 +48,29 @@ Send the candidates to `check_citation` in one call, each with its citation and 
 `search_cases` returned them in the Bluebook citation field. Keep the result's status, later-history rows
 and opinion link. A candidate that comes back anything other than FOUND stays in the report with that status.
 
+- Some search results have no reporter citation, only a name, court and year, such as a recent district court
+  opinion. Don't send those to `check_citation`. Report them as "no reporter citation; not checked" and still
+  list their citing opinions by cluster ID.
+- MULTIPLE_CASES can come back even with the case name, when the corpus holds more than one entry at that
+  citation. Use the entry whose cluster ID matches the search result, report that the citation is shared,
+  and carry on with that cluster ID.
+
 ## 5. List the citing opinions
 
-For each verified candidate, call `find_citing_cases` with its cluster ID, direction cited_by, order
-most_cited, limit 10. Add `court` when the user named a jurisdiction, and the years when they gave a range.
+For each candidate, call `find_citing_cases` with the cluster ID from the search result, direction
+cited_by, order most_cited, limit 50. Add `court` when the user named a jurisdiction, and the years when they
+gave a range.
 
-From each result keep: the total and the count after filters, and up to five citing cases. Prefer the ones
-whose parenthetical describes the candidate. Quote those parentheticals verbatim with the citing case's name,
-court and year. They are other courts' words.
+Most citing opinions carry no parenthetical, and the most cited ones are often about something else
+entirely, so don't just take the first five. From each result keep:
+
+- The total.
+- Up to five citing cases that have a parenthetical, preferring parentheticals whose words concern the
+  user's question. Quote each verbatim with the citing case's name, court, year and link. They are other
+  courts' words, not Annlex's and not yours.
+- If none of the 50 has a parenthetical, list the three most cited citing cases instead and say that none
+  of the listed opinions described the case in a parenthetical.
+- The same case can appear twice, under two entries with the same name and citation. List it once.
 
 This list is not a citator. It doesn't say whether a citing court followed, distinguished or overruled the
 case. A long list says nothing about whether the case is good law, and neither does a short one.
