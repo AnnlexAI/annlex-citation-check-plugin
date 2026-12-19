@@ -1,14 +1,21 @@
 {
   "name": "annlex-citation-check",
   "displayName": "Annlex Citation Check",
-  "version": "1.1.2",
-  "description": "Checks every case citation, quotation and U.S. Code citation in a brief against the Annlex corpus of U.S. court opinions, and returns one report with an opinion link for each case. Bundles the Annlex MCP connector. Read-only; makes no judgment on what a case holds or whether it is good law.",
+  "version": "1.2.0",
+  "description": "Checks every case citation, quotation and U.S. Code citation in a brief against the Annlex corpus of U.S. court opinions, and finds cases on a point with the opinions that cite them. One report each, with an opinion link for every case. Bundles the Annlex MCP connector. Read-only; makes no judgment on what a case holds or whether it is good law.",
   "author": {
     "name": "ANNLEX Systems LLC",
     "url": "https://annlex.com"
   },
   "homepage": "https://annlex.com/citation-check",
-  "keywords": ["legal", "citations", "case law", "court opinions", "cite check", "brief"],
+  "keywords": [
+    "legal",
+    "citations",
+    "case law",
+    "court opinions",
+    "cite check",
+    "brief"
+  ],
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://annlex.com/citation-check",
   "supportUrl": "https://annlex.com/faq",
