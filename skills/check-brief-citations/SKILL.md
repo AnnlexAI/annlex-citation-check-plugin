@@ -96,29 +96,23 @@ even when it is short, and don't replace the table with prose or a shorter table
 comments on names, Bluebook form, pin cites, courts or holdings to these sections: they report what the
 tool returned and nothing else. Anything else goes in the optional section in step 6.
 
-```
-## Citation check: <document title or "your document">
+The report has these parts, in this order:
 
-**Summary.** <N> case citations: <n> found, <n> not found<, n ambiguous>. <n> wrong case<, n name differs>. <n> quotations:
-<n> found (<n> exact, <n> with alterations), <n> not found<, n couldn't check>. <n> with later history.
-<n> U.S. Code citations: <result>.
-
-### Needs attention
-One bullet per problem, most serious first: not found, wrong case, quote not found, court doesn't fit,
-name differs, later history. Each bullet names the citation as the document wrote it and says what the tool found, in one
-or two sentences.
-
-### Every citation
-| # | As written in the document | Citation | Case name | Quote | Later history | Opinion |
-|---|---|---|---|---|---|---|
-One row per item, in document order. Opinion column: the opinion_lens_url as a link, or "No link returned".
-
-### Not checked
-Authority the tool can't check (state statutes, rules, secondary sources), or "None".
-
-*Annlex checks that citations exist and that quoted words appear in the opinion. It does not say what a case
-holds, whether it supports the point it's cited for, or whether it is still good law. This is not legal advice.*
-```
+1. **Heading**: "Citation check:" followed by the document's title, or "your document".
+2. **Summary**: one short paragraph of counts. Case citations: found, not found, ambiguous, wrong case, name
+   differs. Quotations: found (exact and with alterations), not found, couldn't check. Cases with later
+   history. U.S. Code citations and their result. Give every count, including zeros.
+3. **Needs attention**: one bullet per problem, most serious first: not found, wrong case, quote not found,
+   court doesn't fit, name differs, later history. Each bullet names the citation as the document wrote it
+   and says what the tool found, in one or two sentences.
+4. **Every citation**: a table with one row per item, in document order, and these columns: number, as
+   written in the document, citation, case name, quote, later history, opinion. The opinion column holds the
+   opinion_lens_url as a link, or "No link returned".
+5. **Not checked**: authority the tool can't check (state statutes, rules, secondary sources, Westlaw or
+   Lexis cites, record cites), or "None".
+6. **Closing note**, in italics: Annlex checks that citations exist and that quoted words appear in the
+   opinion. It does not say what a case holds, whether it supports the point it's cited for, or whether it
+   is still good law. This is not legal advice.
 
 Rules for the links, because they are what lets a reader confirm each row:
 

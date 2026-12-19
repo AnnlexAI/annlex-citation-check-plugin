@@ -1,7 +1,7 @@
 {
   "name": "annlex-citation-check",
   "displayName": "Annlex Citation Check",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Checks every case citation, quotation and U.S. Code citation in a brief against the Annlex corpus of U.S. court opinions, and returns one report with an opinion link for each case. Bundles the Annlex MCP connector. Read-only; makes no judgment on what a case holds or whether it is good law.",
   "author": {
     "name": "ANNLEX Systems LLC",
