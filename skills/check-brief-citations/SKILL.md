@@ -21,7 +21,8 @@ Go through the document from start to finish and make a list, in document order.
 
 - **Case citations.** Every full citation: `Conley v. Gibson, 355 U.S. 41, 45-46 (1957)`.
 - **Short forms.** `Id.`, `Id. at 678`, `Iqbal, 556 U.S. at 678` and `supra` refer back to an earlier
-  citation. Resolve each one to that earlier full citation and case name. Make a row for a short form only
+  citation. Resolve each one to that earlier full citation and case name, and send those, not the short
+  form: a short-form name such as "Celotex" would come back as a partial match. Make a row for a short form only
   when it carries a quotation; a bare `Id.` with no quote adds nothing to check.
 - **Quotations.** Attach each quotation to the citation the document gives for it. A citation with two
   quotations becomes two rows, one quote each. Take the quote from inside the outer quotation marks only.
@@ -29,7 +30,9 @@ Go through the document from start to finish and make a list, in document order.
   string; the tool reads it.
 - **U.S. Code.** `42 U.S.C. § 1983` is its own row. The tool checks only that the title exists.
 - **Other authority** (state statutes, regulations, rules, constitutions, secondary sources, Westlaw or
-  Lexis cites such as `2026 WL 410982`, record cites such as `JA 14`) can't be checked. List them at the end of the report as not checked; don't send them.
+  Lexis cites such as `2026 WL 410982`, record cites such as `JA 14`) can't be checked. List them at the end of the report as not checked; don't send them, and don't count
+  them as not found. A case cited only by Westlaw, Lexis, slip opinion or docket number has no reporter
+  volume and page, so it goes here too.
 - Signals and parentheticals the brief writes about a case (`see`, `(holding that …)`) are not sent.
 
 ## 3. Send everything exactly as the document writes it
