@@ -70,7 +70,8 @@ entirely, so don't just take the first five. From each result keep:
   courts' words, not Annlex's and not yours.
 - If none of the 50 has a parenthetical, list the three most cited citing cases instead and say that none
   of the listed opinions described the case in a parenthetical.
-- The same case can appear twice, under two entries with the same name and citation. List it once.
+- The same case can appear twice, under two entries or two parallel citations (same name, court and year).
+  List it once.
 
 This list is not a citator. It doesn't say whether a citing court followed, distinguished or overruled the
 case. A long list says nothing about whether the case is good law, and neither does a short one.
