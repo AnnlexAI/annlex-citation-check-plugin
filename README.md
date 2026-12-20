@@ -17,6 +17,12 @@ This plugin bundles three things:
   The report gives an Annlex opinion link for every case and says plainly that search results are nearest
   matches, not confirmed answers.
 
+## Privacy
+
+We do not store prompts, citation text, search terms or IP addresses. For each request we log only the tool used,
+the client app, timing, result status, the IDs of the cases returned, and a one-way fingerprint of each citation
+or search. These logs are deleted after 14 days. We keep only aggregate counts.
+
 ## Use
 
 Paste or attach a document and ask, for example: "Check every citation and quote in this brief." Or ask
